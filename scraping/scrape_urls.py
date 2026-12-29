@@ -1,5 +1,5 @@
 """
-This program iterates through URL files generated in step 2 above. For each file its hands out the URLs
+This program iterates through URL files generated in step 2 above. For each file it hands out the URLs
 to a multiprocessing pool for scraping. Once all URLs in the batch are scraped, the successful results are 
 archived using a slightly modified version of [lm_dataformat](https://github.com/leogao2/lm_dataformat)
 (thanks @bmk). The following metadata fields are saved in the metadata dict offered by lm_dataformat:

@@ -64,7 +64,7 @@ def reddit_processing(url, sha256sums, dumps_directory, keep_dumps):
 
     return True
 
-parser = argparse.ArgumentParser(description='Download PushShift submission dumps, extra urls')
+parser = argparse.ArgumentParser(description='Download PushShift submission dumps, extract urls')
 parser.add_argument("-s", "--start_period", default="6,2005")
 parser.add_argument("-f", "--finish_period", default=None)
 parser.add_argument("-dir", "--output_directory", default="")

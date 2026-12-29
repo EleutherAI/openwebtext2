@@ -2,7 +2,7 @@ import lzma
 import zstandard as zstd
 import bz2
 
-# Lets you access the underyling file's tell function for updating pqdm
+# Lets you access the underlying file's tell function for updating pqdm
 class ArchiveStreamReader(object):
     def __init__(self, file_path, decompressor):
         self.file_path = file_path

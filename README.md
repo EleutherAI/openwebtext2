@@ -2,7 +2,7 @@
 
 This project is part of EleutherAI's quest to create a massive repository of high quality text data for training language models.
 
-Very briefly, OpenWebText2 is a large filtered dataset of text documents scraped from URL found on Reddit submisisons.
+Very briefly, OpenWebText2 is a large filtered dataset of text documents scraped from URLs found on Reddit submissions.
 
 The plug and play version of OpenWebText2 contains:
 - 17,103,059 documents

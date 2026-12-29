@@ -7,10 +7,10 @@ See http://ekzhu.com/datasketch/lsh.html for more details.
 We use the Cassandra backend to keep memory usage low and a 0.5 threshold
 for duplicate detection.
 
-In it's current state, the script creates and pickles a MinHashLSH object
+In its current state, the script creates and pickles a MinHashLSH object
 containing the parameters for a local cassandra instance. If you want 
 a remote instance you could either change the script or perform port
-redirection to a remote machine with SSH tunelling for example. This uses
+redirection to a remote machine with SSH tunneling for example. This uses
 the default Cassandra port.
 
 lsh = MinHashLSH(

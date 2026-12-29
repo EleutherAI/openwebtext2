@@ -4,7 +4,7 @@ through all ".minscored" files from the filename lookup, creating a new archive 
 file in the original containing all documents that were not marked as duplicates during 
 the previous step.
 
-So for each original file, a "_final.jsonl.zst" files will be output in the original
+So for each original file, a "_final.jsonl.zst" file will be output in the original
 directory.
 
 Arguments

@@ -10,7 +10,7 @@ At a high level the pipeline works as follows:
 
 1. Download and process the PushShift submission dumps to extract unique URLs & Metadata.
 2. Scrape the URLs using <a href="https://newspaper.readthedocs.io/en/latest/" target="_blank">Newspaper3k</a>, saving both text and metadata with <a href="https://github.com/leogao2/lm_dataformat" target="_blank">lm_dataformat</a>.
-5. Filter the scraped documents by minimum Reddit score 3.
+3. Filter the scraped documents by minimum Reddit score 3.
 4. Perform fuzzy deduplication using <a href="http://ekzhu.com/datasketch/lsh.html" target="_blank">MinHashLSH</a>.
 5. Package up the various dataset releases.
 6. Produce some useful size stats for the releases.
@@ -61,7 +61,7 @@ This stage consists of the following steps:
 2. Download and verify the PushShift submission dumps, extracting and storing urls and metadata
 from relevant submissions into the sqlite database. Performed by "pushshift/pushshift_to_sqlite.py".
 3. Query the populated sqlite database and build a list of URLs with metadata for all related submissions.
-Performed by "pushshift/generate_urls_from_sqlite.py"
+Performed by "pushshift/generate_urls.py"
 
 All scripts for this stage can be found within the "pushshift" package.
 
@@ -122,7 +122,7 @@ This step is performed by *pushshift/generate_urls.py*. Currently only supports 
 | `--output_directory (-dir)` | Will contain the urls subdirectory created as part of the process.    | 
 | `--urls_per_file` | Maximum number of urls per file. Defaults to 100,000.    |
 | `--min_score (-score)` | Minimum aggregate submissions score to include url. Defaults to 3.   |
-| `--data_source (-source)` | Where to find sorted URLs: "db" or "tsv". tsv doesn't support date ranges. Defaults "to db".    |
+| `--data_source (-source)` | Where to find sorted URLs: "db" or "tsv". tsv doesn't support date ranges. Defaults to "db".    |
 
 
 
@@ -148,7 +148,7 @@ This stage is performed by *scraping/scrape_urls.py* and took several weeks comp
 | `--process_count (-procs)` | Number of worker processes in the pool. Defaults to 60. Don't go above this on Windows. |
 | `--request_timeout (-timeout)` | Scraping timeout for each URL. Defaults to 30 seconds.  | 
 
-The script iterates through URL files generated in step 2 above. For each file its hands out the URLs
+The script iterates through URL files generated in step 2 above. For each file it hands out the URLs
 to a multiprocessing pool for scraping. Once all URLs in the batch are scraped, the successful results are 
 archived using a slightly modified version of <a href="https://github.com/leogao2/lm_dataformat" target="_blank">lm_dataformat</a>. For each document (URL), the following metadata fields are saved in the metadata dict offered by lm_dataformat:
 
@@ -182,7 +182,7 @@ Once each URL file is scraped, the program saves a ".done" file so you can resum
 
 ## Stage 3 - Filtering scraped documents by minimum total Reddit score
 
-This stage is performed by *cleaning/filter_from_reddit_score.py*.
+This stage is performed by *cleaning/filter_from_reddit_scores.py*.
 
 | Script Argument      | Description |
 | -----------: | ----------- |
@@ -198,7 +198,7 @@ The filtered scrapes file will have the original name and path of the scrape fil
 
 For example on Linux:
 ```bash
-python -m cleaning.filter_from_reddit_score -dir /mnt/data/openwebtext2/scrapes
+python -m cleaning.filter_from_reddit_scores -dir /mnt/data/openwebtext2/scrapes
 ```
 
 ## Stage 4 - Deduplicate Filtered Documents using MinHashLSH with Cassandra
@@ -209,7 +209,7 @@ There are several sub-stages here:
 2. Generate minhashes for every document
 3. Batch up the minhashes for running parallel dedupe
 4. Using MinHashLSH With Cassandra - Generate lists of duplicates
-5. Deduplicating our documents using the lists from step 3.
+5. Deduplicating our documents using the lists from step 4.
 
 All scripts for this stage can be found within the "cleaning" package.
 
@@ -261,7 +261,7 @@ on a 2012 i7 Linux machine.
 This script calculates minhashes for all filtered scrape files found using a recursive
 search on "\*.minscored".
 
-More explicity, we create a set of 5-grams for each document, and generate document 
+More explicitly, we create a set of 5-grams for each document, and generate document 
 level minhashes using 10 hash functions with the excellent datasketch library.
 
 A single file "minhashes.pkl" is created in the scrape directory storing a data
@@ -335,7 +335,7 @@ through all ".minscored" files from the filename lookup, creating a new archive 
 file in the original containing all documents that were not marked as duplicates during 
 the previous step.
 
-For each original file, a "\*final.jsonl.zst" files will be output in the same directory.
+For each original file, a "\*final.jsonl.zst" file will be output in the same directory.
 
 For example on Linux:
 ```bash
