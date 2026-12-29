@@ -2,7 +2,7 @@
 This script calculates minhashes for all filtered scrape files found using a recursive
 search on "*.minscored".
 
-More explicity, we create a set of 5-grams for each document, and generate document 
+More explicitly, we create a set of 5-grams for each document, and generate document 
 level minhashes using 10 hash functions with the excellent datasketch library.
 
 A single file "minhashes.pkl" is created in the scrape directory storing a data

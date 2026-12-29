@@ -33,7 +33,7 @@ logger = logging.getLogger()
 
 million = math.pow(10, 6)
 
-chunk_size = int(16 * million) # Must be larger then the size of any post
+chunk_size = int(16 * million) # Must be larger than the size of any post
 
 def process_reddit_post(post):
     is_self = post.get("is_self")

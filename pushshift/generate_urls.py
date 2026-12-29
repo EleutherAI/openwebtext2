@@ -1,6 +1,6 @@
 """
 This script produces files containing the urls and associated Reddit metadata
-for a given period, defaulting to 1,000,000 urls per file. Using lm_dataformat, 
+for a given period, defaulting to 100,000 urls per file. Using lm_dataformat, 
 one record is stored for each URL, along with the metadata of all submissions for 
 that particular URL. 
 
